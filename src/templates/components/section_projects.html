@@ -1,0 +1,14 @@
+<section id="projects" class="projects-section">
+  <div class="container">
+    {% include 'components/section_title.html' with title='Projetos' subtitle='Alguns trabalhos que desenvolvi' %}
+    <div class="projects-grid">
+      {% for project in projects %}
+        {% include 'components/card_project.html' with project=project %}
+      {% empty %}
+        <div class="glass-card" style="text-align: center; grid-column: 1 / -1;">
+          <p style="color: var(--color-secondary);">Nenhum projeto cadastrado ainda.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Rúben Lobão{% endblock %}</title>
+
+  <meta name="description" content="{% block meta_description %}Portfólio profissional de Lobão — Desenvolvedor Backend Python. Conheça meus projetos, habilidades e trajetória profissional.{% endblock %}">
+  <meta name="keywords" content="desenvolvedor, backend, python, django, portfolio, lobão, loboverso">
+  <meta name="author" content="Lobão">
+
+  <meta property="og:title" content="{% block og_title %}Rúben Lobão{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Transformando problemas reais em soluções simples através da tecnologia.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:site_name" content="Loboverso 3D">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}Rúben Lobão{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Transformando problemas reais em soluções simples através da tecnologia.{% endblock %}">
+
+  {% block extra_meta %}{% endblock %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% include 'layout/navbar.html' %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'layout/footer.html' %}
+
+  <script src="{% static 'js/navigation.js' %}"></script>
+  <script src="{% static 'js/animations.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
