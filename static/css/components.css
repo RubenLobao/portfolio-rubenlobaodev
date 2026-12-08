@@ -354,6 +354,19 @@ footer .container {
   gap: var(--spacing-16);
 }
 
+.project-cover {
+  margin: 0;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+}
+
+.project-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
 .project-title {
   font-size: var(--font-h3);
 }
