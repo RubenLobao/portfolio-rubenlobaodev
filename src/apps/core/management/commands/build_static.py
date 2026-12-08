@@ -1,9 +1,10 @@
-import os
 import shutil
 from pathlib import Path
+
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
-from django.conf import settings
+
 from apps.projects.models import Project
 
 
@@ -12,20 +13,30 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         output_dir = settings.BASE_DIR.parent / 'dist'
+        output_dir.mkdir(exist_ok=True)
 
-        if output_dir.exists():
-            shutil.rmtree(output_dir)
+        for entry in output_dir.iterdir():
+            if entry.name == '.git':
+                continue
+            if entry.is_dir():
+                shutil.rmtree(entry)
+            else:
+                entry.unlink()
 
-        static_dir = output_dir / 'static'
-        shutil.copytree(settings.BASE_DIR / 'static', static_dir)
+        shutil.copytree(settings.BASE_DIR / 'static', output_dir / 'static')
         self.stdout.write(self.style.SUCCESS('Static files copied.'))
+
+        media_root = Path(settings.MEDIA_ROOT)
+        if media_root.exists():
+            shutil.copytree(media_root, output_dir / 'media')
+            self.stdout.write(self.style.SUCCESS('Media files copied.'))
 
         context = {
             'projects': Project.objects.prefetch_related('technologies').all(),
         }
 
         html = render_to_string('home/index.html', context)
-        html = html.replace('/static/', 'static/')
+        html = html.replace('/static/', 'static/').replace('/media/', 'media/')
         (output_dir / 'index.html').write_text(html, encoding='utf-8')
         self.stdout.write(self.style.SUCCESS('index.html generated.'))
 
