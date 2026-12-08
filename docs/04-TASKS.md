@@ -91,10 +91,10 @@ Nenhum componente duplicado.
 
 # Sprint 6 — Banco de Dados
 
-- [ ] Criar model Project
-- [ ] Criar Admin
-- [ ] Criar Migrations
-- [ ] Criar dados iniciais
+- [x] Criar model Project
+- [x] Criar Admin
+- [x] Criar Migrations
+- [x] Criar dados iniciais
 
 Critério de aceite:
 
