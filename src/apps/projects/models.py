@@ -18,6 +18,7 @@ class Project(models.Model):
     technologies = models.ManyToManyField(Technology, related_name='projects')
     github_url = models.URLField(blank=True, null=True)
     live_url = models.URLField(blank=True, null=True)
+    image = models.ImageField(upload_to='projects/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

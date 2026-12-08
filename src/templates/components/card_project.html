@@ -1,4 +1,9 @@
 <div class="project-card glass-card reveal">
+  {% if project.image %}
+    <figure class="project-cover">
+      <img src="{{ project.image.url }}" alt="Página inicial do projeto {{ project.title }}" loading="lazy">
+    </figure>
+  {% endif %}
   <h3 class="project-title">{{ project.title }}</h3>
   <p class="project-description">{{ project.description }}</p>
   <div class="project-tech">
