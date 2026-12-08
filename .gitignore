@@ -11,6 +11,11 @@ __pycache__/
 db.sqlite3
 media/
 
+# Capas de projetos versionadas (build estático reproduzível)
+!src/media/
+src/media/*
+!src/media/projects/
+
 # macOS
 .DS_Store
 
